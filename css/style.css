@@ -1,0 +1,587 @@
+/* css/style.css */
+
+/* --- 1. ESTILOS BASE (Sidebar y Layout) --- */
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f7f6;
+}
+.app-container { display: flex; }
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background-color: #192A4E;
+    color: #E0E0E0;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+.sidebar-header {
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+}
+.app-logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+}
+.app-logo .bi {
+    margin-right: 10px;
+    color: #FBC02D;
+}
+.admin-panel {
+    font-size: 0.9rem;
+    color: #B0BEC5;
+    margin-top: 4px;
+}
+.nav-menu {
+    list-style: none;
+    padding: 0 12px;
+    margin: 0;
+    flex-grow: 1;
+}
+.nav-item { margin-bottom: 8px; }
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #E0E0E0;
+    font-size: 1rem;
+    font-weight: 500;
+}
+.nav-link i {
+    font-size: 1.25rem;
+    margin-right: 16px;
+    width: 24px;
+    text-align: center;
+}
+.nav-link:hover {
+    background-color: #2C3E50;
+    color: #FFFFFF;
+}
+.nav-link.active {
+    background-color: #3F51B5;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+.sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid #2C3E50;
+}
+.admin-info {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+}
+.admin-info strong {
+    color: #FFFFFF;
+    font-size: 1rem;
+}
+.admin-info span {
+    color: #B0BEC5;
+    font-size: 0.85rem;
+}
+.logout-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #E0E0E0;
+    font-size: 1rem;
+    font-weight: 500;
+}
+.logout-link i {
+    margin-right: 16px;
+    font-size: 1.25rem;
+}
+.logout-link:hover { color: #FFFFFF; }
+.main-content {
+    margin-left: 260px; 
+    padding: 24px;
+    width: 100%;
+}
+.subtitle {
+    font-size: 1rem;
+    color: #5A6A7B;
+    margin-top: -12px;
+    margin-bottom: 24px;
+}
+h1, h2 { color: #333; }
+hr {
+    border: none;
+    border-top: 1px solid #E0E0E0;
+    margin: 24px 0;
+}
+
+/* --- 2. ESTILOS DE TABLAS Y TARJETAS --- */
+
+.header-matriculas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+.btn-primary {
+    background-color: #3F51B5;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+.btn-primary:hover { background-color: #303F9F; }
+.tabla-container {
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+th, td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #E0E0E0;
+    color: #495057;
+    vertical-align: middle;
+}
+thead th {
+    background-color: #F8F9FA;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background-color: #F1F3F5; }
+.btn-icon {
+    text-decoration: none;
+    font-size: 1.25rem;
+    padding: 4px;
+    margin-right: 8px;
+    color: #5A6A7B;
+    transition: color 0.3s ease;
+}
+.btn-edit:hover { color: #3F51B5; }
+.btn-delete:hover { color: #D9534F; }
+.text-center { text-align: center; }
+
+/* --- 3. ESTILOS DE ESTADOS (Pagado, Pendiente, etc.) --- */
+
+.estado-pagado, .estado-pendiente, .estado-presente,
+.estado-ausente, .estado-tardanza, .estado-sin-registro, .estado-ingreso {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: inline-block;
+}
+.estado-pagado { background-color: #E6F7ED; color: #1E8E3E; }
+.estado-pendiente { background-color: #FFF7E6; color: #F59F00; }
+.estado-presente { background-color: #E6F7ED; color: #1E8E3E; }
+.estado-ausente { background-color: #FDEEEF; color: #D9534F; }
+.estado-tardanza { background-color: #FFF7E6; color: #F59F00; }
+.estado-sin-registro { background-color: #F1F3F5; color: #5A6A7B; }
+.estado-ingreso.ingreso { background-color: #E6F7ED; color: #1E8E3E; }
+.estado-ingreso.en-espera { background-color: #FFF7E6; color: #F59F00; }
+
+/* --- 4. ESTILOS DE TARJETAS (Stats y Config) --- */
+
+.stats-cards, .config-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+.config-panel { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.card {
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+}
+.card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+    font-size: 1.5rem;
+}
+.card-icon.icon-presente { background-color: #E6F7ED; color: #1E8E3E; }
+.card-icon.icon-ausente { background-color: #FDEEEF; color: #D9534F; }
+.card-icon.icon-tardanza { background-color: #FFF7E6; color: #F59F00; }
+.card-icon.icon-tasa { background-color: #EBF4FA; color: #3F51B5; }
+.card-info {
+    display: flex;
+    flex-direction: column;
+}
+.card-info span {
+    font-size: 0.9rem;
+    color: #5A6A7B;
+}
+.card-info strong {
+    font-size: 1.75rem;
+    color: #333;
+}
+.config-card {
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #333;
+    transition: all 0.3s ease;
+}
+.config-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+.config-card .card-icon {
+    width: 48px; height: 48px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-right: 16px; font-size: 1.5rem;
+}
+.config-card .card-info {
+    display: flex; flex-direction: column; flex-grow: 1;
+}
+.config-card .card-info strong { font-size: 1.1rem; font-weight: 600; }
+.config-card .card-info span { font-size: 0.9rem; color: #5A6A7B; }
+.config-card .bi-chevron-right { font-size: 1.5rem; color: #CED4DA; }
+.icon-docente { background-color: #EBF4FA; color: #3F51B5; }
+.icon-salon { background-color: #FFF7E6; color: #F59F00; }
+.icon-ciclo { background-color: #E6F7ED; color: #1E8E3E; }
+.icon-usuario { background-color: #F1F3F5; color: #5A6A7B; }
+
+/* --- 5. ESTILOS DE FILTROS (Ciclo y Asistencia) --- */
+
+.filtro-bar {
+    background-color: #FFFFFF;
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 24px;
+}
+.filtro-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+}
+.filtro-item {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+.filtro-item label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #495057;
+    margin-bottom: 8px;
+}
+.filtro-item input,
+.filtro-item select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #CED4DA;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+.btn-filtro { padding: 10px 16px; }
+.filtro-form-asistencia-alumnos,
+.filtro-form-asistencia-docentes {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 24px;
+    align-items: flex-end;
+}
+.filtro-grupo {
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
+}
+.registro-carnet {
+    display: flex;
+    flex-direction: column;
+}
+.registro-carnet label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #495057;
+    margin-bottom: 8px;
+}
+.registro-carnet input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #3F51B5;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+/* --- 6. ESTILOS DE FORMULARIO (Optimizados) --- */
+
+.form-container {
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 32px;
+    margin-top: 24px;
+}
+/* Grid Unificado: 1 columna por defecto */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 24px;
+}
+/* Modificadores de grid para pantallas grandes */
+@media (min-width: 768px) {
+    .form-grid.cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .form-grid.cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    /* Clases de Span Unificadas */
+    .form-group.span-2 {
+        grid-column: span 2;
+    }
+    .form-group.span-3 {
+        grid-column: span 3;
+    }
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #495057;
+    margin-bottom: 8px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #CED4DA;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+.form-group input[type="file"] {
+    padding: 8px;
+    background-color: #F8F9FA;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #3F51B5;
+    box-shadow: 0 0 0 2px rgba(63, 81, 181, 0.2);
+}
+.form-group textarea {
+    min-height: 80px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    resize: vertical;
+}
+/* Acciones Unificadas: siempre ocupan el ancho completo */
+.form-actions {
+    grid-column: 1 / -1; 
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+/* Botón de Volver */
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #5A6A7B;
+    font-weight: 500;
+    margin-bottom: 16px;
+    font-size: 1.1rem;
+}
+.btn-back i {
+    font-size: 1.3rem;
+    color: #3F51B5;
+}
+.btn-back:hover { color: #3F51B5; }
+/* Blockquote para instrucciones */
+.form-container blockquote {
+    background-color: #EBF4FA;
+    border-left: 5px solid #3F51B5;
+    color: #334;
+    padding: 16px;
+    margin: 0;
+    border-radius: 0 6px 6px 0;
+    grid-column: 1 / -1; /* Ocupa todo el ancho */
+}
+.form-container blockquote p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+/* Título de grupo para formulario sumativo */
+.group-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #3F51B5;
+    border-bottom: 2px solid #3F51B5;
+    padding-bottom: 8px;
+    grid-column: 1 / -1; /* Ocupa todo el ancho */
+    margin-top: 16px;
+}
+
+
+/* --- 7. ESTILOS ESPECÍFICOS DE MÓDULOS --- */
+
+/* Asistencia */
+.acciones-asistencia {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+    min-width: 240px;
+}
+.btn-asistencia {
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin: 2px;
+    transition: all 0.3s ease;
+    border: 1px solid #CED4DA;
+    color: #495057;
+    background-color: #F8F9FA;
+}
+.btn-asistencia.presente:hover { background-color: #1E8E3E; color: #FFFFFF; border-color: #1E8E3E; }
+.btn-asistencia.tardanza:hover { background-color: #F59F00; color: #FFFFFF; border-color: #F59F00; }
+.btn-asistencia.ausente:hover { background-color: #D9534F; color: #FFFFFF; border-color: #D9534F; }
+.btn-asistencia.presente.active { background-color: #1E8E3E; color: #FFFFFF; border-color: #1E8E3E; }
+.btn-asistencia.tardanza.active { background-color: #F59F00; color: #FFFFFF; border-color: #F59F00; }
+.btn-asistencia.ausente.active { background-color: #D9534F; color: #FFFFFF; border-color: #D9534F; }
+
+/* Pagos */
+.btn-icon.btn-secondary { color: #5A6A7B; }
+.btn-icon.btn-secondary:hover { color: #0D6EFD; }
+
+/* Notas */
+.puesto-ranking {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #333;
+}
+.puesto-ranking.top-3 {
+    color: #F59F00;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.tabla-container thead th {
+    text-align: center;
+    vertical-align: middle;
+    border-right: 1px solid #E0E0E0;
+    border-bottom: 1px solid #E0E0E0;
+}
+.tabla-container tbody td { border-right: 1px solid #E0E0E0; }
+.tabla-container thead th:last-child,
+.tabla-container tbody td:last-child { border-right: none; }
+.puntaje-final {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #3F51B5;
+}
+
+/* --- 8. ESTILOS RESPONSIVOS --- */
+@media (max-width: 1200px) {
+    .filtro-form-asistencia-alumnos,
+    .filtro-form-asistencia-docentes { grid-template-columns: 1fr; }
+    .filtro-grupo { flex-wrap: wrap; }
+    .btn-filtro { flex-grow: 1; }
+}
+@media (max-width: 992px) {
+    .sidebar { display: none; }
+    .main-content { margin-left: 0; }
+    .stats-cards { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+}
+@media (max-width: 768px) {
+    /* Los grids de formulario ya son 1 col por defecto */
+    .stats-cards { grid-template-columns: 1fr; }
+}
+
+/* --- 9. ESTILOS PARA PESTAÑAS (TABS) --- */
+
+.tabs-container {
+    display: flex;
+    border-bottom: 2px solid #DEE2E6;
+    margin-bottom: 24px;
+}
+.tab-link {
+    padding: 12px 20px;
+    text-decoration: none;
+    color: #5A6A7B;
+    font-weight: 500;
+    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s ease-in-out;
+}
+.tab-link:hover {
+    color: #3F51B5;
+    border-bottom-color: #CED4DA;
+}
+.tab-link.active {
+    color: #3F51B5;
+    border-bottom-color: #3F51B5;
+    font-weight: 600;
+}
+
+
+/* --- 10. ESTILOS PARA SECCIONES DENTRO DE PESTAÑAS --- */
+
+.tab-section-content {
+    background-color: #FFFFFF; 
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); 
+    margin-top: 24px; 
+    border: 1px solid #E0E0E0; 
+}
+.tab-section-content .filtro-bar {
+    background-color: transparent;
+    padding: 0;
+    box-shadow: none;
+    margin-bottom: 24px;
+}
+
+/* --- NUEVOS ÍCONOS PARA CONFIGURACIÓN --- */
+.icon-curso { background-color: #FDEEEF; color: #D9534F; } /* Rojo claro */
+.icon-horario { background-color: #E6F7ED; color: #1E8E3E; } /* Verde claro */
